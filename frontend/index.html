@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshTrack | Smart Food Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#dashboard" class="brand">
+            <span class="brand-icon">🥬</span>
+            <span class="brand-text">
+                <strong>FreshTrack</strong>
+                <small>Smart Food Management</small>
+            </span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#inventory" class="nav-link">
+                <span>🧺</span> Food Inventory
+            </a>
+
+            <a href="#weekly-expiry" class="nav-link">
+                <span>⏰</span> Expiry Alerts
+            </a>
+
+            <a href="#add-product" class="nav-link">
+                <span>＋</span> Add Product
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+                <span class="tip-icon">🌱</span>
+                <strong>Reduce Food Waste</strong>
+                <p>Track your food. Save your food. Waste less.</p>
+            </div>
+
+            <p class="sidebar-footer">FreshTrack © 2026</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="header-content">
+                <p class="eyebrow">YOUR SMART FOOD COMPANION</p>
+
+                <h1>Good food, better management.</h1>
+
+                <p class="header-subtitle">
+                    Keep track of your products and their freshness.
+                </p>
+            </div>
+
+            <div class="header-right">
+
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    System Online
+                </div>
+
+                <div class="profile-icon">🌿</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+
+            <div class="section-title">
+
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+
+                    <h2>Your Food Dashboard</h2>
+
+                    <p class="section-description">
+                        A quick overview of your food inventory.
+                    </p>
+                </div>
+
+                <div class="dashboard-actions">
+
+                    <span class="date-chip" id="current-date"></span>
+
+                    <button type="button"
+                            class="refresh-btn"
+                            onclick="loadFoods()">
+                        ↻ Refresh Data
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <article class="stat-card total-card">
+
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <span class="stat-icon">🧺</span>
+                    </div>
+
+                    <strong id="total-count">0</strong>
+
+                    <small>Products in inventory</small>
+
+                </article>
+
+
+                <article class="stat-card fresh-card">
+
+                    <div class="stat-top">
+                        <span>Fresh Products</span>
+                        <span class="stat-icon">🥑</span>
+                    </div>
+
+                    <strong id="fresh-count">0</strong>
+
+                    <small>Products in good condition</small>
+
+                </article>
+
+
+                <article class="stat-card soon-card">
+
+                    <div class="stat-top">
+                        <span>Expiring Soon</span>
+                        <span class="stat-icon">🍊</span>
+                    </div>
+
+                    <strong id="soon-count">0</strong>
+
+                    <small>Expiring within 7 days</small>
+
+                </article>
+
+
+                <article class="stat-card expired-card">
+
+                    <div class="stat-top">
+                        <span>Expired Products</span>
+                        <span class="stat-icon">🍅</span>
+                    </div>
+
+                    <strong id="expired-count">0</strong>
+
+                    <small>Products past expiry date</small>
+
+                </article>
+
+            </div>
+
+
+            <!-- MONITORING BANNER -->
+            <div class="monitoring-banner">
+
+                <div class="monitoring-icon">🌿</div>
+
+                <div>
+                    <h3>Expiry Monitoring Active</h3>
+
+                    <p>
+                        Your products are automatically classified
+                        according to their expiry dates.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- WEEKLY EXPIRY -->
+            <section id="weekly-expiry"
+                     class="content-card weekly-expiry-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">STAY AHEAD</p>
+
+                        <h2>⚠️ Expiring This Week</h2>
+
+                        <p class="section-description">
+                            Products that will expire within the next 7 days.
+                        </p>
+                    </div>
+
+                    <span id="weekly-expiry-count"
+                          class="weekly-count">
+                        0 Products
+                    </span>
+
+                </div>
+
+                <div id="weekly-expiry-list"
+                     class="weekly-expiry-list">
+
+                    <p class="empty-message">
+                        Loading expiry information...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- INVENTORY -->
+        <section id="inventory"
+                 class="page-section content-card inventory-section">
+
+            <div class="section-heading inventory-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+
+                    <h2>Food Inventory</h2>
+
+                    <p class="section-description">
+                        Manage and monitor all your food products.
+                    </p>
+                </div>
+
+                <span class="product-total" id="product-total">
+                    0 Products
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="filter-container">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search products..."
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Purchase Date</th>
+                            <th>Expiry Date</th>
+                            <th>Remaining Days</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="food-table-body">
+
+                        <tr>
+                            <td colspan="9" class="empty-message">
+                                Loading products...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD PRODUCT -->
+        <section id="add-product"
+                 class="page-section content-card add-product-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">INVENTORY MANAGEMENT</p>
+
+                    <h2 id="form-heading">＋ Add Food Product</h2>
+
+                    <p class="section-description">
+                        Enter the details of a new food item.
+                    </p>
+                </div>
+
+                <span class="form-icon">🥕</span>
+
+            </div>
+
+
+            <form id="food-form">
+
+                <input type="hidden" id="product-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="product-name">
+                            Product Name <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="product-name"
+                            placeholder="e.g. Fresh Milk"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="category">Category</label>
+
+                        <select id="category">
+
+                            <option value="">Select Category</option>
+                            <option value="Dairy">Dairy</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Bakery">Bakery</option>
+                            <option value="Grains">Grains</option>
+                            <option value="Beverages">Beverages</option>
+                            <option value="Frozen Food">Frozen Food</option>
+                            <option value="Meat">Meat</option>
+                            <option value="Snacks">Snacks</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity <span>*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            min="1"
+                            placeholder="Enter quantity"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="purchase-date">Purchase Date</label>
+
+                        <input
+                            type="date"
+                            id="purchase-date"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="expiry-date">
+                            Expiry Date <span>*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="expiry-date"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            id="submit-btn"
+                            class="primary-button">
+                        ＋ Add Product
+                    </button>
+
+                    <button type="button"
+                            id="clear-btn"
+                            class="secondary-button"
+                            onclick="resetForm()">
+                        Clear Form
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+
+            <span>🥬 FreshTrack</span>
+
+            <span>
+                Manage freshness. Reduce waste. Live better.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST MESSAGE -->
+<div id="toast" class="toast"></div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
